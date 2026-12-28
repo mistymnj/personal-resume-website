@@ -1,0 +1,55 @@
+{% extends 'resume_app/base.html' %}
+
+{% block title %}Misty Manoj | Resume{% endblock %}
+
+{% block content %}
+
+<div class="resume-container">
+
+    <header class="profile">
+        {% if resume.gender == 'male' %}
+            <div class="emoji">👨</div>
+        {% elif resume.gender == 'female' %}
+            <div class="emoji">👩</div>
+        {% else %}
+            <div class="emoji">🧑</div>
+        {% endif %}
+
+        <h1>{{ resume.name }}</h1>
+        <h2>{{ resume.title }}</h2>
+        <p>{{ resume.email }}</p>
+        <p>Age: {{ resume.age }}</p>
+    </header>
+
+    <section>
+        <h2>Professional Summary</h2>
+        <p>{{ resume.summary }}</p>
+    </section>
+
+    <section>
+        <h2>Technical Skills</h2>
+        <div class="skills">
+            {% for skill in resume.skills %}
+                <span>{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <h3>{{ resume.education.degree }}</h3>
+        <p>{{ resume.education.university }}</p>
+        <p>{{ resume.education.year }}</p>
+        <p>CGPA: {{ resume.education.cgpa }}</p>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        {% for project in resume.projects %}
+            <p>• {{ project }}</p>
+        {% endfor %}
+    </section>
+
+</div>
+
+{% endblock %}
